@@ -50,9 +50,10 @@ class RegisteredUserController extends Controller
         Auth::login($user);
 
         if (auth()->user()->type === 'seller') {
+            dd('chegou aqui 2');
             return redirect()->route('seller.dashboard');
         }
-
+        dd('chegou aqui');
         return redirect(route('dashboard', absolute: false));
     }
 }
