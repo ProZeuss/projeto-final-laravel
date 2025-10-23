@@ -28,6 +28,10 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        if ($request->user()->type === 'seller') {
+            return redirect()->intended(route('seller.dashboard'));
+        }
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 
