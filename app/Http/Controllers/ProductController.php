@@ -29,9 +29,15 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        $product = Product::create($request->all());
-        return redirect()->route('products.index');
+        $validated = $request->validate([
+            'name' => 'required|string|max:50',
+            'price' => 'required|numeric|min:0',
+        ]);
 
+        // Cria o produto associado ao usuário logado
+        $request->user()->products()->create($validated);
+
+        return redirect()->route('products.index')->with('status', 'Product created successfully!');
     }
 
     /**
