@@ -61,8 +61,13 @@ class ProductController extends Controller
      */
     public function update(Request $request, Product $product)
     {
-        $product->update($request->all());
-        return redirect()->route('products.index'); 
+        $validated = $request->validate([
+            'name' => 'required|string|max:50',
+            'price' => 'required|numeric|min:0',
+        ]);
+
+        $product->update($validated);
+        return redirect()->route('seller.dashboard')->with('status', 'Product updated successfully!'); 
     }
 
     /**
@@ -71,6 +76,6 @@ class ProductController extends Controller
     public function destroy(Product $product)
     {
         $product->delete();
-        return redirect()->route('products.index');
+        return redirect()->route('seller.dashboard')->with('status', 'Product deleted successfully!');
     }
 }

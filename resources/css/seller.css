@@ -1,0 +1,30 @@
+/* Animação para os cards de produto */
+.product-card {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* Classes para a estrutura do layout */
+.seller-layout {
+    min-height: 100vh;
+}
+
+.page-header {
+    background-color: #fff;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.page-content {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
